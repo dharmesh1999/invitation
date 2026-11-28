@@ -1,6 +1,17 @@
-import { Heart } from 'lucide-react'
+import { ArrowUp, Heart } from 'lucide-react'
 import { weddingData } from '../data/weddingData'
+import { Reveal } from './Reveal'
 
 export function Footer() {
-  return <footer className="motif-bg bg-ivory px-5 py-20 text-center"><div className="mx-auto max-w-3xl"><p className="font-display text-5xl italic text-maroon sm:text-7xl">With love</p><p className="mt-5 font-display text-3xl text-brown">{weddingData.couple.groom} &amp; {weddingData.couple.bride}</p><p className="mt-5 text-xs uppercase tracking-[.3em] text-gold">{weddingData.displayDate}</p><div className="ornament mt-8" aria-hidden="true"><Heart size={12} fill="currentColor"/></div><p className="mt-10 text-[10px] uppercase tracking-[.18em] text-brown/50">Made with love for our favourite people</p></div></footer>
+  return (
+    <footer className="page-footer velvet-section px-5 py-20 text-center">
+      <Reveal className="mx-auto max-w-3xl">
+        <div className="ornament" aria-hidden="true"><Heart size={13} fill="currentColor" /></div>
+        <p className="mt-5 font-display text-2xl italic text-[#e1c591]">With love</p>
+        <p className="mt-3 font-display text-4xl text-ivory sm:text-6xl">{weddingData.couple.groom} &amp; {weddingData.couple.bride}</p>
+        <p className="eyebrow mt-7 text-[#e1c591]">{weddingData.displayDate}</p>
+        <a href="#home" className="text-link mt-9">Back to top <ArrowUp size={15} aria-hidden="true" /></a>
+      </Reveal>
+    </footer>
+  )
 }

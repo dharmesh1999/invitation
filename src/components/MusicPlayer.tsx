@@ -10,5 +10,9 @@ export function MusicPlayer() {
     if (playing) audioRef.current.pause(); else { try { await audioRef.current.play() } catch { return } }
     setPlaying(!playing)
   }
-  return <button onClick={toggle} className="fixed bottom-4 right-4 z-50 flex items-center gap-2 border border-gold bg-maroon px-4 py-3 text-[10px] uppercase tracking-[.16em] text-ivory shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-maroon" aria-label={playing ? 'Pause ambient wedding music' : 'Play ambient wedding music'}><Music size={14}/><span className="hidden sm:inline">Our melody</span>{playing ? <Pause size={13}/> : <Play size={13}/>}</button>
+  return (
+    <button type="button" onClick={toggle} className="music-button fixed z-50 flex items-center gap-2 px-3.5 py-2.5 text-[10px] uppercase tracking-[.13em] shadow-lg" aria-label={playing ? 'Pause ambient wedding music' : 'Play ambient wedding music'}>
+      <Music size={14} aria-hidden="true" /><span className="hidden sm:inline">Our melody</span>{playing ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
+    </button>
+  )
 }

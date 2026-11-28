@@ -24,7 +24,7 @@ export const weddingData = {
     body: 'Between quiet conversations, shared dreams and the easy laughter that felt like home, our story became a promise. We cannot wait to begin our forever surrounded by the people we love most.',
   },
   photos: [
-    { src: '/1.jpg', alt: 'Dharmesh and Krutika together' },
+    { src: '/1.webp', alt: 'Dharmesh and Krutika together' },
     { src: '/2.jpeg', alt: 'Dharmesh and Krutika together' },
     { src: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1400&q=85', alt: 'Indian wedding couple celebrating together' },
     { src: 'https://images.unsplash.com/photo-1600685912448-8bc35c141e18?auto=format&fit=crop&w=1400&q=85', alt: 'Bride in traditional wedding attire' },
@@ -32,4 +32,5 @@ export const weddingData = {
   ],
   instagramUrl: 'https://www.instagram.com/explore/tags/indianwedding/',
   youtubeId: 'QhJ0Wf5RzWQ',
+  videoPoster: '/2.jpeg',
 } as const

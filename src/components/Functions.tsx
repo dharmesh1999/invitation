@@ -1,24 +1,38 @@
-import { motion } from 'framer-motion'
 import { Flower2, Music2, Gem } from 'lucide-react'
 import { weddingData, type Celebration } from '../data/weddingData'
 import { SectionHeading } from './SectionHeading'
+import { Reveal } from './Reveal'
 
 const icons = { henna: Flower2, music: Music2, rings: Gem }
 
 function FunctionCard({ event, index }: { event: Celebration; index: number }) {
   const Icon = icons[event.icon]
+
   return (
-    <motion.article initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .65, delay: index * .12 }} className="group border-t border-gold/55 py-8 sm:border-l sm:border-t-0 sm:px-8 sm:py-4 first:sm:border-l-0">
-      <Icon className="mb-7 text-gold" size={28} strokeWidth={1.25}/>
-      <p className="text-[10px] uppercase tracking-[.26em] text-gold">{event.eyebrow}</p>
-      <h3 className="mt-3 font-display text-3xl text-ivory">{event.title}</h3>
-      <p className="mt-6 text-sm font-medium tracking-[.08em] text-[#f5dfb3]">{event.date}</p>
-      <p className="mt-2 text-sm text-ivory/80">{event.time}</p>
-      <p className="mt-5 text-sm leading-7 text-ivory/60">{event.note}</p>
-    </motion.article>
+    <Reveal className="h-full" delay={index * .1}>
+      <article className="celebration-card">
+        <span className="celebration-icon" aria-hidden="true"><Icon size={27} strokeWidth={1.25} /></span>
+        <p className="eyebrow text-[#e1c591]">{event.eyebrow}</p>
+        <h3 className="mt-2 font-display text-[clamp(1.65rem,2.7vw,2.35rem)] leading-tight text-ivory">{event.title}</h3>
+        <div className="celebration-time">
+          <p className="text-sm font-semibold text-[#f5dfb3]">{event.date}</p>
+          <p className="mt-1 text-sm text-ivory">{event.time}</p>
+        </div>
+        <p className="mt-5 text-sm leading-7 text-ivory/75">{event.note}</p>
+      </article>
+    </Reveal>
   )
 }
 
 export function Functions() {
-  return <section id="celebrations" className="section-pad bg-maroon text-ivory"><div className="mx-auto max-w-6xl"><SectionHeading eyebrow="Three days of joy" title="The Celebrations" light/><div className="mt-16 grid sm:grid-cols-3">{weddingData.celebrations.map((event, index) => <FunctionCard key={event.title} event={event} index={index}/>)}</div></div></section>
+  return (
+    <section id="celebrations" className="section-pad velvet-section">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading eyebrow="Wedding schedule" title="The Celebrations" light />
+        <div className="celebration-grid">
+          {weddingData.celebrations.map((event, index) => <FunctionCard key={event.title} event={event} index={index} />)}
+        </div>
+      </div>
+    </section>
+  )
 }
